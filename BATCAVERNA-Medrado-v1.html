@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0e1210">
+<title>BATCAVERNA · Medrado v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d110d;
+  --bg-alt:#131a12;
+  --panel:#181f16;
+  --panel-2:#1e2619;
+  --line:#2c3624;
+  --brass:#c9a24d;
+  --brass-soft:#8f7735;
+  --brass-glow:rgba(201,162,77,.18);
+  --red:#a83a2c;
+  --green-signal:#5c7a4a;
+  --text:#eae6d9;
+  --text-dim:#96998a;
+  --text-faint:#666c5c;
+  --font-display:'Oswald',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-tap-highlight-color:transparent;}
+body{
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0px, rgba(255,255,255,.012) 1px, transparent 1px, transparent 26px),
+    radial-gradient(circle at 50% -10%, #182016 0%, #0d110d 55%);
+  min-height:100vh;
+}
+#app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative;}
+
+/* ---------- HEADER ---------- */
+#topbar{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,#151c12 0%, #10150e 100%);
+  border-bottom:1px solid var(--line);
+  padding:12px 16px 10px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{
+  width:34px;height:34px;flex:none;
+  border:1px solid var(--brass);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--brass);font-family:var(--font-display);font-size:16px;
+  transform:rotate(45deg);
+}
+.brand-mark span{transform:rotate(-45deg);}
+.brand h1{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:19px;
+  letter-spacing:1.5px;
+  margin:0;
+  color:var(--text);
+  text-transform:uppercase;
+  line-height:1.1;
+}
+.brand h1 small{
+  display:block;
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--brass);
+  font-weight:500;
+  margin-top:2px;
+}
+#contestSelect{
+  width:100%;
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:13px;
+  padding:8px 10px;
+  border-radius:2px;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:linear-gradient(45deg, transparent 50%, var(--brass) 50%), linear-gradient(135deg, var(--brass) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 14px, calc(100% - 13px) 14px;
+  background-size:5px 5px, 5px 5px;
+  background-repeat:no-repeat;
+}
+
+/* ---------- CONTENT ---------- */
+#content{flex:1;padding:16px 16px 90px;}
+.fade-in{animation:fadeIn .32s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.card{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:2px;
+  margin-bottom:14px;
+}
+.card::before,.card::after{content:'';position:absolute;width:11px;height:11px;}
+.card::before{top:-1px;left:-1px;border-top:2px solid var(--brass);border-left:2px solid var(--brass);}
+.card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--brass);border-right:2px solid var(--brass);}
+
+.eyebrow{
+  font-family:var(--font-display);
+  font-size:11px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 6px;
+}
+.card h2{
+  font-family:var(--font-display);
+  font-size:18px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin:0 0 10px;
+  font-weight:600;
+}
+.card p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin:0 0 8px;}
+
+.banner-intensa{
+  border:1px solid var(--red);
+  background:linear-gradient(90deg, rgba(168,58,44,.14), rgba(168,58,44,.02));
+  padding:12px 14px;
+  margin-bottom:14px;
+  font-family:var(--font-display);
+  font-size:14px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  color:#e8b8ac;
+  line-height:1.4;
+}
+.banner-intensa b{color:#fff;}
+
+.stats-row{display:flex;gap:10px;margin-bottom:14px;}
+.stat-box{
+  flex:1;background:var(--panel);border:1px solid var(--line);padding:12px 8px;text-align:center;border-radius:2px;
+}
+.stat-box .num{font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--brass);}
+.stat-box .lbl{font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+
+.progress{height:10px;background:var(--bg-alt);border:1px solid var(--line);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--brass-soft),var(--brass));transition:width .5s ease;}
+
+.rank-line{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.rank-name{font-family:var(--font-display);font-size:22px;letter-spacing:1px;color:#fff;text-transform:uppercase;}
+.rank-next{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;}
+
+details{border:1px solid var(--line);background:var(--panel-2);margin-bottom:10px;border-radius:2px;}
+summary{
+  cursor:pointer;padding:10px 12px;font-family:var(--font-display);
+  font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--text);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:'+';color:var(--brass);font-size:16px;}
+details[open] summary::after{content:'–';}
+.rank-list{list-style:none;margin:0;padding:0 12px 12px;}
+.rank-list li{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-top:1px solid var(--line);color:var(--text-dim);}
+.rank-list li:first-child{border-top:none;}
+.rank-list li.current{color:var(--brass);font-weight:600;}
+.rank-list li .req{font-family:var(--font-mono);}
+
+.mission-list{display:flex;flex-direction:column;gap:12px;}
+.mission-card{position:relative;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:2px;}
+.mission-card::before{content:'';position:absolute;top:-1px;left:-1px;width:11px;height:11px;border-top:2px solid var(--brass);border-left:2px solid var(--brass);}
+.mission-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;}
+.mission-materia{font-family:var(--font-display);font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:#fff;}
+.mission-topico{font-size:13px;color:var(--brass);margin-top:2px;}
+.mission-meta{display:flex;gap:14px;font-size:11.5px;color:var(--text-dim);margin:8px 0;text-transform:uppercase;letter-spacing:.5px;}
+.mission-meta b{color:var(--text);font-family:var(--font-mono);}
+.mission-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.select-dif{background:var(--bg-alt);border:1px solid var(--line);color:var(--text-dim);font-size:12px;padding:6px 8px;border-radius:2px;}
+.check-label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-dim);cursor:pointer;user-select:none;}
+.check-label input{width:17px;height:17px;accent-color:var(--brass);}
+.mission-card.done{border-color:var(--green-signal);}
+.mission-card.done .mission-materia{color:var(--green-signal);}
+
+form.form{display:flex;flex-direction:column;gap:10px;}
+.form label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:3px;display:block;}
+.form select, .form input{
+  width:100%;background:var(--bg-alt);border:1px solid var(--line);color:var(--text);
+  padding:10px;font-size:14px;border-radius:2px;font-family:var(--font-body);
+}
+.form-row{display:flex;gap:10px;}
+.form-row > div{flex:1;}
+
+.btn{
+  background:var(--brass);color:#161b12;border:none;font-family:var(--font-display);
+  text-transform:uppercase;letter-spacing:1.5px;font-weight:600;font-size:13px;
+  padding:12px 16px;border-radius:2px;cursor:pointer;text-align:center;
+  transition:transform .15s ease, background .15s ease;
+}
+.btn:active{transform:scale(.97);}
+.btn:hover{background:#dab662;}
+.btn-outline{background:transparent;border:1px solid var(--brass);color:var(--brass);}
+.btn-outline:hover{background:var(--brass-glow);}
+.btn-danger{background:transparent;border:1px solid var(--red);color:#e8b8ac;}
+.btn-block{width:100%;}
+.btn-row{display:flex;gap:8px;}
+.btn-row .btn{flex:1;}
+
+#timerDisplay{
+  font-family:var(--font-mono);font-size:52px;text-align:center;letter-spacing:2px;
+  color:var(--brass);margin:6px 0 16px;font-weight:700;
+}
+.timer-materia-badge{text-align:center;font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+
+.session-item{display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;border-top:1px solid var(--line);color:var(--text-dim);}
+.session-item b{color:var(--text);font-weight:500;}
+.session-item span.time{font-family:var(--font-mono);color:var(--brass);}
+
+canvas{display:block;width:100%;}
+
+.edital-header{margin-bottom:12px;}
+.edital-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.tag{border:1px solid var(--brass-soft);color:var(--brass);font-size:11px;padding:4px 8px;border-radius:2px;text-transform:uppercase;letter-spacing:.5px;}
+.edital-topics{margin:0;padding-left:18px;color:var(--text-dim);font-size:13px;line-height:1.9;}
+.edital-topics li::marker{color:var(--brass);font-family:var(--font-mono);}
+.edital-note{font-size:12px;color:var(--text-faint);font-style:italic;margin-top:6px;}
+
+.empty{text-align:center;color:var(--text-faint);font-size:13px;padding:20px 0;}
+
+/* ---------- BOTTOM NAV ---------- */
+#bottomnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  max-width:480px;margin:0 auto;
+  background:#111611;border-top:1px solid var(--line);
+  display:flex;
+  padding-bottom:env(safe-area-inset-bottom, 0);
+}
+#bottomnav button{
+  flex:1;background:none;border:none;color:var(--text-faint);
+  padding:9px 2px 8px;font-family:var(--font-body);font-size:9.5px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;text-transform:uppercase;letter-spacing:.5px;
+  border-top:2px solid transparent;
+}
+#bottomnav button .ic{font-size:18px;}
+#bottomnav button.active{color:var(--brass);border-top-color:var(--brass);}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-thumb{background:var(--line);}
+
+@media (max-width:360px){
+  #timerDisplay{font-size:42px;}
+  .brand h1{font-size:16px;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark"><span>&#9876;</span></div>
+      <h1>Batcaverna<small>Medrado &middot; V1</small></h1>
+    </div>
+    <select id="contestSelect"></select>
+  </header>
+  <main id="content"></main>
+  <nav id="bottomnav">
+    <button data-tab="painel"><span class="ic">&#9679;</span><span>Painel</span></button>
+    <button data-tab="missoes"><span class="ic">&#9733;</span><span>Missões</span></button>
+    <button data-tab="cronometro"><span class="ic">&#9201;</span><span>Cronô</span></button>
+    <button data-tab="questoes"><span class="ic">&#9998;</span><span>Questões</span></button>
+    <button data-tab="desempenho"><span class="ic">&#9776;</span><span>Análise</span></button>
+    <button data-tab="edital"><span class="ic">&#9776;</span><span>Edital</span></button>
+  </nav>
+</div>
+
+<script>
+/* =========================================================
+   BATCAVERNA - MEDRADO v1
+   App de estudos para concursos militares (PMBA / EsPCEx / ESA)
+   Arquivo único, funciona offline, dados salvos no localStorage.
+========================================================= */
+
+/* ---------------- DADOS DOS CONCURSOS ---------------- */
+const CONTESTS = {
+  soldado: {
+    nome: "Soldado PMBA",
+    corte: 75,
+    meta: 20,
+    materias: {
+      "Português": ["Interpretação de Texto","Tipologia Textual","Ortografia Oficial","Coesão Textual","Tempos/Modos Verbais","Sintaxe (Coordenação/Subordinação)","Concordância","Regência","Crase","Colocação Pronominal"],
+      "RLM": ["Lógica de Argumentação","Proposições","Tabelas-verdade","Equivalências/Negações","Conjuntos","Análise Combinatória","Probabilidade"],
+      "Direito Constitucional": ["Princípios Fundamentais","Artigo 5º (Direitos Individuais)","Direitos Sociais/Nacionalidade","Organização do Estado","Administração Pública","Artigo 144 (Segurança Pública)"],
+      "História do Brasil": ["Brasil Colônia","Brasil Império","Proclamação da República","Era Vargas","Ditadura Militar","A Bahia na História"],
+      "Geografia do Brasil": ["Relevo e Clima","Hidrografia","Vegetação","População e Urbanização","Economia Regional","Geografia da Bahia"],
+      "Informática": ["Hardware e Software","Sistema Operacional Windows","Editor de Texto (Word)","Planilhas (Excel)","Internet e E-mail","Segurança Digital"],
+      "Direito Administrativo": ["Princípios da Administração","Poderes Administrativos","Atos Administrativos","Licitações","Servidores Públicos","Responsabilidade Civil do Estado"],
+      "Direito Penal": ["Teoria Geral do Crime","Crimes contra a Pessoa","Crimes contra o Patrimônio","Crimes contra a Administração","Penas e Medidas","Lei de Drogas"],
+      "Direitos Humanos": ["Declaração Universal","Direitos Humanos no Brasil","Uso Progressivo da Força","Grupos Vulneráveis","Tratados Internacionais"],
+      "Igualdade Racial/Gênero": ["Estatuto da Igualdade Racial","Lei Maria da Penha","Feminicídio","Políticas de Ação Afirmativa","Diversidade nas Corporações"],
+      "Direito Penal Militar": ["Crime Militar","Hierarquia e Disciplina","Crimes contra o Serviço Militar","Processo Penal Militar Básico"]
+    }
+  },
+  cfo: {
+    nome: "CFO PMBA",
+    corte: 80,
+    meta: 30,
+    materias: {
+      "Direito Constitucional Avançado": ["Controle de Constitucionalidade","Poder Judiciário","Processo Legislativo","Intervenção Federal","Sistema Tributário"],
+      "Direito Administrativo": ["Nova Lei de Licitações 14.133/21","Contratos Administrativos","Improbidade Administrativa","Processo Administrativo Disciplinar","Bens Públicos"],
+      "Direito Penal": ["Teoria do Crime","Concurso de Pessoas","Crimes em Espécie","Extinção da Punibilidade"],
+      "Direito Processual Penal": ["Inquérito Policial","Ação Penal","Provas","Prisões e Medidas Cautelares"],
+      "Direito Penal Militar": ["Parte Geral do CPM","Crimes Militares em Espécie"],
+      "Direito Processual Penal Militar": ["Inquérito Policial Militar","Processo e Julgamento Militar"],
+      "Direitos Humanos": ["Sistema Internacional de Proteção","Direitos Humanos e Atividade Policial"],
+      "Legislação Institucional da Bahia": ["Lei 7.990/01 (Organização Básica da PMBA)","Lei 13.201/14 (Estatuto dos Militares da Bahia)"]
+    }
+  },
+  espcex: {
+    nome: "EsPCEx",
+    corte: 80,
+    meta: 25,
+    materias: {
+      "Matemática I": ["Conjuntos Numéricos","Equações e Inequações","Funções","Logaritmos"],
+      "Matemática II": ["Geometria Plana","Geometria Espacial","Trigonometria"],
+      "Matemática III": ["Análise Combinatória","Probabilidade","Matrizes e Determinantes","Sistemas Lineares"],
+      "Física": ["Mecânica","Termologia","Óptica","Ondulatória","Eletricidade"],
+      "Química": ["Química Geral","Físico-Química","Química Orgânica"],
+      "Português/Literatura": ["Interpretação de Texto","Gramática","Literatura Brasileira","Estilos de Época"],
+      "História": ["História Geral","História do Brasil"],
+      "Geografia": ["Geografia Geral","Geografia do Brasil"],
+      "Inglês": ["Interpretação de Texto em Inglês","Gramática Básica"]
+    }
+  },
+  esa: {
+    nome: "ESA",
+    corte: 75,
+    meta: 20,
+    materias: {
+      "Matemática": ["Aritmética","Álgebra","Geometria","Funções"],
+      "Português Gramatical": ["Ortografia","Classes de Palavras","Sintaxe","Concordância e Regência"],
+      "História do Brasil": ["Brasil Colônia","Brasil Império","República"],
+      "Geografia do Brasil": ["Relevo","Clima","População"],
+      "Inglês": ["Interpretação de Texto","Gramática Básica"],
+      "Redação": ["Estrutura Dissertativa","Coesão e Coerência","Temas Atuais"]
+    }
+  }
+};
+
+/* ---------------- PATENTES (RANK) ---------------- */
+const RANKS = [
+  {min:0,nome:"Calouro"},
+  {min:25,nome:"Recruta"},
+  {min:100,nome:"Soldado"},
+  {min:500,nome:"Cabo"},
+  {min:1100,nome:"3º Sargento"},
+  {min:1600,nome:"2º Sargento"},
+  {min:2200,nome:"1º Sargento"},
+  {min:3600,nome:"Subtenente"},
+  {min:4200,nome:"Aspirante a Oficial"},
+  {min:5000,nome:"Tenente"},
+  {min:6700,nome:"Capitão"},
+  {min:8500,nome:"Major"},
+  {min:12600,nome:"Tenente-Coronel"},
+  {min:17000,nome:"Coronel"}
+];
+
+const FRASES_INTENSAS = [
+  "Enquanto você descansa, o seu concorrente está estudando. NÃO PARE.",
+  "Aprovação não é sorte. É resultado de disciplina que você ainda não teve.",
+  "Cada questão que você não faz hoje é uma vaga que você entrega pra outro.",
+  "Seu futuro está sendo decidido agora, nas próximas horas de estudo.",
+  "Ninguém vai lembrar do dia que você descansou. Vão lembrar do dia da aprovação.",
+  "Desculpa não passa em prova. Estudo passa.",
+  "Você não está cansado. Você está despreparado para o tanto que precisa fazer.",
+  "A farda não é pra quem quer. É pra quem se preparou.",
+  "Fechar as metas de hoje é o mínimo. O mínimo não te aprova, mas te atrasa se não fizer.",
+  "Recruta que falta missão, vira estatística de reprovado."
+];
+
+/* ---------------- ESTADO / PERSISTÊNCIA ---------------- */
+const STORAGE_KEY = "batcaverna_medrado_v1";
+
+function defaultState(){
+  return { concurso:"soldado", questoes:{}, sessions:[], missoesFeitas:{}, dificuldade:{} };
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed);
+    }
+  }catch(e){ console.warn("Armazenamento indisponível:", e); }
+  return defaultState();
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn("Não foi possível salvar:", e); }
+}
+
+let state = loadState();
+if(!CONTESTS[state.concurso]) state.concurso = "soldado";
+
+const dayIndex = Math.floor(Date.now()/86400000);
+const dateStr = new Date().toISOString().slice(0,10);
+
+/* ---------------- HELPERS ---------------- */
+function seededRandom(seed){ const x = Math.sin(seed)*10000; return x-Math.floor(x); }
+function shuffleDeterministic(arr, seed){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(seededRandom(seed*7.13+i*3.7)*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function truncate(s,n){ return s.length>n ? s.slice(0,n-1)+"…" : s; }
+function fmtMin(min){
+  const h = Math.floor(min/60), m = Math.round(min%60);
+  if(h<=0) return m+"min";
+  return h+"h"+String(m).padStart(2,"0");
+}
+function pad2(n){ return String(n).padStart(2,"0"); }
+
+function getMissoesDoDia(){
+  const contest = CONTESTS[state.concurso];
+  const materias = Object.keys(contest.materias);
+  const n = Math.min(4, materias.length);
+  const shuffled = shuffleDeterministic(materias, dayIndex + state.concurso.length);
+  const escolhidas = shuffled.slice(0,n);
+  return escolhidas.map((materia, idx)=>{
+    const topicos = contest.materias[materia];
+    const topico = topicos[(dayIndex+idx) % topicos.length];
+    return { materia, topico, tempoMin:40 };
+  });
+}
+function metaQuestoes(materia){
+  const dif = state.dificuldade[materia] || "medio";
+  if(dif==="facil") return 30;
+  if(dif==="dificil") return 70;
+  return 50;
+}
+function totalQuestoesFeitas(){ return Object.values(state.questoes).reduce((s,q)=>s+q.feitas,0); }
+function totalAcertosFn(){ return Object.values(state.questoes).reduce((s,q)=>s+q.acertos,0); }
+function totalErrosFn(){ return totalQuestoesFeitas() - totalAcertosFn(); }
+function getPatenteAtual(){
+  const total = totalQuestoesFeitas();
+  let atual = RANKS[0], prox = RANKS[1] || null;
+  for(let i=0;i<RANKS.length;i++){
+    if(total >= RANKS[i].min){ atual = RANKS[i]; prox = RANKS[i+1] || null; }
+  }
+  return { atual, prox, total };
+}
+function totalMinutosPorMateria(){
+  const map = {};
+  state.sessions.forEach(s=>{ map[s.materia] = (map[s.materia]||0) + s.minutos; });
+  return map;
+}
+function totalMinutosGeral(){ return state.sessions.reduce((s,x)=>s+x.minutos,0); }
+
+/* ---------------- NAVEGAÇÃO ---------------- */
+let currentTab = "painel";
+const RENDERERS = {};
+const AFTER = {};
+
+function render(){
+  const main = document.getElementById("content");
+  main.innerHTML = RENDERERS[currentTab]();
+  main.classList.remove("fade-in"); void main.offsetWidth; main.classList.add("fade-in");
+  if(AFTER[currentTab]) AFTER[currentTab]();
+  document.querySelectorAll("#bottomnav button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab===currentTab);
+  });
+  const sel = document.getElementById("contestSelect");
+  if(sel) sel.value = state.concurso;
+}
+
+/* ---------------- PAINEL ---------------- */
+RENDERERS.painel = function(){
+  const {atual, prox, total} = getPatenteAtual();
+  const pct = prox ? Math.min(100, Math.round((total-atual.min)/(prox.min-atual.min)*100)) : 100;
+  const frase = FRASES_INTENSAS[dayIndex % FRASES_INTENSAS.length];
+  const contest = CONTESTS[state.concurso];
+  const missoes = getMissoesDoDia();
+  const feitasHoje = missoes.filter((m,i)=> state.missoesFeitas[dateStr] && state.missoesFeitas[dateStr][i]).length;
+  const minutosGeral = totalMinutosGeral();
+  const feitas = totalQuestoesFeitas();
+  const acertos = totalAcertosFn();
+  const aproveitamento = feitas ? Math.round(acertos/feitas*100) : 0;
+
+  const rankListHtml = RANKS.map(r=>{
+    const isCurrent = r.nome===atual.nome;
+    return '<li class="'+(isCurrent?"current":"")+'"><span>'+r.nome+'</span><span class="req">'+r.min.toLocaleString("pt-BR")+' q</span></li>';
+  }).join("");
+
+  return ''
+  +'<div class="banner-intensa">'+frase+'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Concurso Selecionado</p>'
+    +'<h2>'+contest.nome+'</h2>'
+    +'<div class="edital-tags">'
+      +'<span class="tag">Nota de corte '+contest.corte+'%</span>'
+      +'<span class="tag">Meta '+contest.meta+' questões/dia</span>'
+    +'</div>'
+    +'<button class="btn btn-outline btn-block" style="margin-top:12px" id="btnVerEdital">Ver Edital Verticalizado</button>'
+  +'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Sua Patente</p>'
+    +'<div class="rank-line"><span class="rank-name">'+atual.nome+'</span><span class="rank-next">'+(prox? 'Próx: '+prox.nome : 'Patente máxima')+'</span></div>'
+    +'<div class="progress"><div class="progress-fill" style="width:'+pct+'%"></div></div>'
+    +'<p style="margin-top:8px">'+total.toLocaleString("pt-BR")+' questões feitas'+(prox? ' · faltam '+(prox.min-total).toLocaleString("pt-BR")+' para '+prox.nome : '')+'</p>'
+    +'<details><summary>Ver quadro de patentes</summary><ul class="rank-list">'+rankListHtml+'</ul></details>'
+  +'</div>'
+  +'<div class="stats-row">'
+    +'<div class="stat-box"><div class="num">'+fmtMin(minutosGeral)+'</div><div class="lbl">Estudado</div></div>'
+    +'<div class="stat-box"><div class="num">'+feitas+'</div><div class="lbl">Questões</div></div>'
+    +'<div class="stat-box"><div class="num">'+aproveitamento+'%</div><div class="lbl">Aproveito</div></div>'
+  +'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Missões de Hoje</p>'
+    +'<h2>'+feitasHoje+' de '+missoes.length+' cumpridas</h2>'
+    +'<div class="progress"><div class="progress-fill" style="width:'+Math.round(feitasHoje/missoes.length*100)+'%"></div></div>'
+    +'<button class="btn btn-block" style="margin-top:12px" id="btnIrMissoes">Ir para Missões</button>'
+  +'</div>';
+};
+AFTER.painel = function(){
+  const b1 = document.getElementById("btnVerEdital");
+  if(b1) b1.addEventListener("click", ()=>{ currentTab="edital"; render(); });
+  const b2 = document.getElementById("btnIrMissoes");
+  if(b2) b2.addEventListener("click", ()=>{ currentTab="missoes"; render(); });
+};
+
+/* ---------------- MISSÕES ---------------- */
+RENDERERS.missoes = function(){
+  const missoes = getMissoesDoDia();
+  if(!state.missoesFeitas[dateStr]) state.missoesFeitas[dateStr] = new Array(missoes.length).fill(false);
+  const feitasArr = state.missoesFeitas[dateStr];
+
+  const cards = missoes.map((m,i)=>{
+    const dif = state.dificuldade[m.materia] || "medio";
+    const meta = metaQuestoes(m.materia);
+    const done = !!feitasArr[i];
+    return ''
+    +'<div class="mission-card '+(done?"done":"")+'">'
+      +'<div class="mission-top">'
+        +'<div><div class="mission-materia">'+(i+1)+'. '+m.materia+'</div><div class="mission-topico">'+m.topico+'</div></div>'
+      +'</div>'
+      +'<div class="mission-meta">'
+        +'<span>Tempo mín: <b>'+m.tempoMin+' min</b></span>'
+        +'<span>Meta questões: <b>'+meta+'</b></span>'
+      +'</div>'
+      +'<div class="mission-controls">'
+        +'<select class="select-dif" data-materia="'+m.materia+'">'
+          +'<option value="facil" '+(dif==="facil"?"selected":"")+'>Fácil (30q)</option>'
+          +'<option value="medio" '+(dif==="medio"?"selected":"")+'>Médio (50q)</option>'
+          +'<option value="dificil" '+(dif==="dificil"?"selected":"")+'>Difícil (70q)</option>'
+        +'</select>'
+        +'<label class="check-label"><input type="checkbox" class="chk-missao" data-idx="'+i+'" '+(done?"checked":"")+'> Concluída</label>'
+      +'</div>'
+    +'</div>';
+  }).join("");
+
+  return ''
+  +'<div class="banner-intensa">Quatro matérias. Quatro compromissos. Zero desculpa. <b>Cumpra.</b></div>'
+  +'<div class="mission-list">'+cards+'</div>';
+};
+AFTER.missoes = function(){
+  document.querySelectorAll(".chk-missao").forEach(chk=>{
+    chk.addEventListener("change", (e)=>{
+      const idx = parseInt(e.target.dataset.idx,10);
+      if(!state.missoesFeitas[dateStr]) state.missoesFeitas[dateStr]=[];
+      state.missoesFeitas[dateStr][idx] = e.target.checked;
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll(".select-dif").forEach(sel=>{
+    sel.addEventListener("change", (e)=>{
+      state.dificuldade[e.target.dataset.materia] = e.target.value;
+      saveState();
+      render();
+    });
+  });
+};
+
+/* ---------------- CRONÔMETRO ---------------- */
+let timerInterval = null;
+let timerElapsed = 0;
+let timerRunning = false;
+let timerStartTs = 0;
+
+RENDERERS.cronometro = function(){
+  const contest = CONTESTS[state.concurso];
+  const materias = Object.keys(contest.materias);
+  const opts = materias.map(m=>'<option value="'+m+'">'+m+'</option>').join("");
+  const sessoesRecentes = state.sessions.slice(-6).reverse().map(s=>{
+    const d = new Date(s.data);
+    return '<div class="session-item"><span><b>'+s.materia+'</b><br>'+pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+'</span><span class="time">'+fmtMin(s.minutos)+'</span></div>';
+  }).join("") || '<div class="empty">Nenhuma sessão registrada ainda.</div>';
+
+  return ''
+  +'<div class="card">'
+    +'<p class="eyebrow">Cronômetro de Estudo</p>'
+    +'<div class="timer-materia-badge">Selecione a matéria antes de iniciar</div>'
+    +'<select id="timerMateria" class="select-dif" style="width:100%;padding:10px;margin-bottom:10px">'+opts+'</select>'
+    +'<div id="timerDisplay">00:00:00</div>'
+    +'<div class="btn-row">'
+      +'<button class="btn" id="btnStart">Iniciar</button>'
+      +'<button class="btn btn-outline" id="btnPause">Pausar</button>'
+      +'<button class="btn btn-danger" id="btnReset">Zerar</button>'
+    +'</div>'
+    +'<button class="btn btn-block" style="margin-top:10px" id="btnLog">Registrar Sessão</button>'
+  +'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Registro Manual</p>'
+    +'<form class="form" id="formManual">'
+      +'<div><label>Matéria</label><select name="materia" required>'+opts+'</select></div>'
+      +'<div class="form-row">'
+        +'<div><label>Horas</label><input type="number" name="horas" min="0" value="0"></div>'
+        +'<div><label>Minutos</label><input type="number" name="minutos" min="0" max="59" value="30"></div>'
+      +'</div>'
+      +'<button type="submit" class="btn btn-block">Adicionar Sessão</button>'
+    +'</form>'
+  +'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Sessões Recentes</p>'
+    +sessoesRecentes
+  +'</div>';
+};
+function updateTimerDisplay(){
+  const el = document.getElementById("timerDisplay");
+  if(!el) return;
+  const totalSec = Math.floor(timerElapsed/1000);
+  const h = Math.floor(totalSec/3600);
+  const m = Math.floor((totalSec%3600)/60);
+  const s = totalSec%60;
+  el.textContent = pad2(h)+":"+pad2(m)+":"+pad2(s);
+}
+AFTER.cronometro = function(){
+  updateTimerDisplay();
+  document.getElementById("btnStart").addEventListener("click", ()=>{
+    if(timerRunning) return;
+    timerRunning = true;
+    timerStartTs = Date.now() - timerElapsed;
+    timerInterval = setInterval(()=>{
+      timerElapsed = Date.now() - timerStartTs;
+      updateTimerDisplay();
+    }, 500);
+  });
+  document.getElementById("btnPause").addEventListener("click", ()=>{
+    timerRunning = false;
+    clearInterval(timerInterval);
+  });
+  document.getElementById("btnReset").addEventListener("click", ()=>{
+    timerRunning = false;
+    clearInterval(timerInterval);
+    timerElapsed = 0;
+    updateTimerDisplay();
+  });
+  document.getElementById("btnLog").addEventListener("click", ()=>{
+    const minutos = Math.round(timerElapsed/60000);
+    if(minutos < 1){ alert("Estude pelo menos 1 minuto antes de registrar, soldado."); return; }
+    const materia = document.getElementById("timerMateria").value;
+    state.sessions.push({ materia, minutos, data:new Date().toISOString() });
+    saveState();
+    timerRunning = false;
+    clearInterval(timerInterval);
+    timerElapsed = 0;
+    render();
+  });
+  document.getElementById("formManual").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const materia = fd.get("materia");
+    const horas = parseInt(fd.get("horas"),10) || 0;
+    const minutos = parseInt(fd.get("minutos"),10) || 0;
+    const total = horas*60+minutos;
+    if(total <= 0) return;
+    state.sessions.push({ materia, minutos: total, data:new Date().toISOString() });
+    saveState();
+    render();
+  });
+};
+
+/* ---------------- QUESTÕES ---------------- */
+RENDERERS.questoes = function(){
+  const contest = CONTESTS[state.concurso];
+  const materias = Object.keys(contest.materias);
+  const opts = materias.map(m=>'<option value="'+m+'">'+m+'</option>').join("");
+  const feitas = totalQuestoesFeitas();
+  const acertos = totalAcertosFn();
+  const erros = totalErrosFn();
+  const aproveitamento = feitas ? Math.round(acertos/feitas*100) : 0;
+
+  return ''
+  +'<div class="card">'
+    +'<p class="eyebrow">Registrar Questões</p>'
+    +'<form class="form" id="formQuestoes">'
+      +'<div><label>Matéria</label><select name="materia" required>'+opts+'</select></div>'
+      +'<div class="form-row">'
+        +'<div><label>Questões feitas</label><input type="number" name="feitas" min="1" required></div>'
+        +'<div><label>Acertos</label><input type="number" name="acertos" min="0" required></div>'
+      +'</div>'
+      +'<button type="submit" class="btn btn-block">Adicionar ao Painel</button>'
+    +'</form>'
+  +'</div>'
+  +'<div class="stats-row">'
+    +'<div class="stat-box"><div class="num">'+feitas+'</div><div class="lbl">Feitas</div></div>'
+    +'<div class="stat-box"><div class="num">'+acertos+'</div><div class="lbl">Acertos</div></div>'
+    +'<div class="stat-box"><div class="num">'+erros+'</div><div class="lbl">Erros</div></div>'
+  +'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Aproveitamento Geral</p>'
+    +'<canvas id="chartDonut" height="220"></canvas>'
+  +'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Questões Feitas por Matéria</p>'
+    +'<canvas id="chartQuestoesMateria"></canvas>'
+  +'</div>';
+};
+AFTER.questoes = function(){
+  document.getElementById("formQuestoes").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const materia = fd.get("materia");
+    const feitas = parseInt(fd.get("feitas"),10) || 0;
+    let acertos = parseInt(fd.get("acertos"),10) || 0;
+    if(acertos > feitas) acertos = feitas;
+    if(feitas <= 0) return;
+    if(!state.questoes[materia]) state.questoes[materia] = {feitas:0, acertos:0};
+    state.questoes[materia].feitas += feitas;
+    state.questoes[materia].acertos += acertos;
+    saveState();
+    render();
+  });
+  drawDonutChart("chartDonut", totalAcertosFn(), totalErrosFn());
+  const dataMateria = Object.entries(state.questoes)
+    .map(([label,v])=>({label, value:v.feitas}))
+    .sort((a,b)=>b.value-a.value);
+  drawBarChart("chartQuestoesMateria", dataMateria, "#c9a24d");
+};
+
+/* ---------------- DESEMPENHO ---------------- */
+RENDERERS.desempenho = function(){
+  const porMateria = totalMinutosPorMateria();
+  const entries = Object.entries(porMateria).sort((a,b)=>b[1]-a[1]);
+  const materiaTop = entries[0] ? entries[0][0] : "—";
+  const totalGeral = totalMinutosGeral();
+
+  return ''
+  +'<div class="stats-row">'
+    +'<div class="stat-box"><div class="num">'+fmtMin(totalGeral)+'</div><div class="lbl">Total Estudado</div></div>'
+    +'<div class="stat-box"><div class="num" style="font-size:14px">'+truncate(materiaTop,14)+'</div><div class="lbl">Mais Estudada</div></div>'
+  +'</div>'
+  +'<div class="card">'
+    +'<p class="eyebrow">Matérias Mais Estudadas (minutos)</p>'
+    +(entries.length ? '<canvas id="chartMinutos"></canvas>' : '<div class="empty">Nenhuma sessão de estudo registrada ainda. Use o Cronômetro.</div>')
+  +'</div>';
+};
+AFTER.desempenho = function(){
+  const porMateria = totalMinutosPorMateria();
+  const dataMateria = Object.entries(porMateria).map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
+  if(dataMateria.length) drawBarChart("chartMinutos", dataMateria, "#5c7a4a");
+};
+
+/* ---------------- EDITAL ---------------- */
+RENDERERS.edital = function(){
+  const contest = CONTESTS[state.concurso];
+  const blocos = Object.entries(contest.materias).map(([materia,topicos])=>{
+    const items = topicos.map(t=>'<li>'+t+'</li>').join("");
+    return '<details><summary>'+materia+' ('+topicos.length+')</summary><ol class="edital-topics">'+items+'</ol></details>';
+  }).join("");
+
+  return ''
+  +'<div class="card edital-header">'
+    +'<p class="eyebrow">Edital Verticalizado</p>'
+    +'<h2>'+contest.nome+'</h2>'
+    +'<div class="edital-tags">'
+      +'<span class="tag">Nota de corte '+contest.corte+'%</span>'
+      +'<span class="tag">Meta '+contest.meta+' questões/dia</span>'
+      +'<span class="tag">'+Object.keys(contest.materias).length+' matérias</span>'
+    +'</div>'
+    +'<p class="edital-note">Trocando o concurso no topo do app, este edital muda automaticamente.</p>'
+  +'</div>'
+  +blocos;
+};
+
+/* ---------------- CANVAS: GRÁFICOS ---------------- */
+function drawBarChart(canvasId, items, colorMain){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  if(!items || !items.length){
+    const ctx = canvas.getContext("2d");
+    canvas.height = 60;
+    ctx.fillStyle = "#666c5c";
+    ctx.font = "13px Inter";
+    ctx.fillText("Sem dados ainda.", 4, 30);
+    return;
+  }
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const cssWidth = canvas.clientWidth || 300;
+  const rowH = 30;
+  const cssHeight = Math.max(60, items.length*rowH + 10);
+  canvas.width = cssWidth*dpr;
+  canvas.height = cssHeight*dpr;
+  canvas.style.height = cssHeight+"px";
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,cssWidth,cssHeight);
+  const maxVal = Math.max(1, ...items.map(i=>i.value));
+  const labelW = Math.min(120, cssWidth*0.36);
+  const barAreaW = cssWidth - labelW - 46;
+  ctx.font = "12px Inter, sans-serif";
+  ctx.textBaseline = "middle";
+  items.forEach((it,i)=>{
+    const y = i*rowH + 8;
+    ctx.fillStyle = "#96998a";
+    ctx.fillText(truncate(it.label,16), 0, y+8);
+    const barW = Math.max(2, (it.value/maxVal)*barAreaW);
+    ctx.fillStyle = colorMain || "#c9a24d";
+    ctx.fillRect(labelW, y, barW, 16);
+    ctx.fillStyle = "#eae6d9";
+    ctx.fillText(String(it.value), labelW+barW+6, y+8);
+  });
+}
+function drawDonutChart(canvasId, correct, wrong){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const size = Math.min(canvas.clientWidth || 220, 240);
+  canvas.width = size*dpr;
+  canvas.height = size*dpr;
+  canvas.style.height = size+"px";
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,size,size);
+  const total = correct+wrong;
+  const cx = size/2, cy = size/2, rOuter = size/2-14, rInner = rOuter*0.62;
+  if(total===0){
+    ctx.strokeStyle = "#2c3624";
+    ctx.lineWidth = rOuter-rInner;
+    ctx.beginPath(); ctx.arc(cx,cy,(rOuter+rInner)/2,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle = "#96998a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "13px Inter"; ctx.fillText("Sem dados", cx, cy);
+    ctx.textAlign = "left";
+    return;
+  }
+  let start = -Math.PI/2;
+  [{val:correct,color:"#5c7a4a"},{val:wrong,color:"#a83a2c"}].forEach(seg=>{
+    if(seg.val<=0) return;
+    const angle = (seg.val/total)*Math.PI*2;
+    ctx.beginPath();
+    ctx.strokeStyle = seg.color;
+    ctx.lineWidth = rOuter-rInner;
+    ctx.arc(cx,cy,(rOuter+rInner)/2, start, start+angle);
+    ctx.stroke();
+    start += angle;
+  });
+  ctx.fillStyle = "#eae6d9"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "bold 20px Oswald"; ctx.fillText(Math.round(correct/total*100)+"%", cx, cy-8);
+  ctx.font = "11px Inter"; ctx.fillStyle = "#96998a"; ctx.fillText("aproveitamento", cx, cy+14);
+  ctx.textAlign = "left";
+}
+
+/* ---------------- INIT ---------------- */
+function populateContestSelect(){
+  const sel = document.getElementById("contestSelect");
+  Object.keys(CONTESTS).forEach(key=>{
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = CONTESTS[key].nome;
+    sel.appendChild(opt);
+  });
+  sel.value = state.concurso;
+  sel.addEventListener("change", (e)=>{
+    state.concurso = e.target.value;
+    saveState();
+    render();
+  });
+}
+function attachNav(){
+  document.querySelectorAll("#bottomnav button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      currentTab = btn.dataset.tab;
+      render();
+    });
+  });
+}
+
+populateContestSelect();
+attachNav();
+render();
+</script>
+</body>
+</html>
